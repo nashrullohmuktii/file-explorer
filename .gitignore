@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# SQLite (legacy — please unsure that it already migrated into postgresql)
+*.db
+*.sqlite
+*.sqlite3
+
+# Drizzle generated (optional — remove if you want to commit migrations)
+# drizzle/
+
+# Logs
+*.log
+npm-debug.log*
+bun-debug.log*
+
+# Editor & OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+Thumbs.db

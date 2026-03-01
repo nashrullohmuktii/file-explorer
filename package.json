@@ -1,0 +1,11 @@
+{
+  "name": "file-explorer",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "bun run --filter '*' dev",
+    "test": "bun run --filter '*' test"
+  }
+}

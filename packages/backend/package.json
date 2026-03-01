@@ -1,0 +1,28 @@
+{
+    "name": "@file-explorer/backend",
+    "version": "1.0.0",
+    "private": true,
+    "scripts": {
+        "dev": "bun run --watch src/index.ts",
+        "start": "bun run src/index.ts",
+        "test": "bun test",
+        "test:unit": "bun test tests/unit",
+        "test:integration": "bun test tests/integration",
+        "db:migrate": "bun run src/infrastructure/db/migrate.ts",
+        "db:seed": "bun run src/infrastructure/db/seed.ts"
+    },
+    "dependencies": {
+        "@elysiajs/cors": "^1.2.3",
+        "@elysiajs/swagger": "^1.2.2",
+        "@sinclair/typebox": "^0.34.48",
+        "drizzle-orm": "^0.40.0",
+        "elysia": "^1.2.25",
+        "pg": "^8.13.3"
+    },
+    "devDependencies": {
+        "@types/node": "^22.0.0",
+        "@types/pg": "^8.11.11",
+        "bun-types": "latest",
+        "drizzle-kit": "^0.30.4"
+    }
+}
