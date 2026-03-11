@@ -28,7 +28,7 @@ const folderWithChildren: TreeFolder = {
     ],
 };
 
-const fileNode: TreeFolder = {
+const fileFolder: TreeFolder = {
     id: 'fi1',
     parentId: 'f1',
     name: 'report.pdf',
@@ -79,7 +79,7 @@ describe('FolderTreeItem', () => {
     });
 
     it('does not emit select event when a file folder is clicked', async () => {
-        const wrapper = mountFolder(fileNode);
+        const wrapper = mountFolder(fileFolder);
         await wrapper.find('.folder-item').trigger('click');
         expect(wrapper.emitted('select')).toBeFalsy();
     });

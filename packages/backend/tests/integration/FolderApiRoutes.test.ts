@@ -127,7 +127,7 @@ describe("Folder HTTP API (integration)", () => {
     });
 
     describe("GET /api/v1/folders/root/children", () => {
-        it("returns root-level nodes only", async () => {
+        it("returns root-level folders only", async () => {
             await seedFixtures();
 
             const { status, body } = await request("/api/v1/folders/root/children");
@@ -157,7 +157,7 @@ describe("Folder HTTP API (integration)", () => {
     });
 
     describe("GET /api/v1/folders/search?q=", () => {
-        it("returns nodes matching the query", async () => {
+        it("returns folders matching the query", async () => {
             await seedFixtures();
 
             const { status, body } = await request("/api/v1/folders/search?q=report");

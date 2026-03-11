@@ -165,7 +165,7 @@ describe('useExplorerStore', () => {
     });
 
     describe('createFolder', () => {
-        const newNode: Folder = {
+        const newFolder: Folder = {
             id: 'new-1',
             parentId: '1',
             name: 'New Folder',
@@ -177,7 +177,7 @@ describe('useExplorerStore', () => {
         };
 
         it('appends the new folder to currentChildren', async () => {
-            vi.mocked(folderApi.createFolder).mockResolvedValue(newNode);
+            vi.mocked(folderApi.createFolder).mockResolvedValue(newFolder);
             vi.mocked(folderApi.getTree).mockResolvedValue(mockTree);
             const store = useExplorerStore();
             store.selectedFolderId = '1';
@@ -186,11 +186,11 @@ describe('useExplorerStore', () => {
             await store.createFolder('New Folder');
 
             expect(folderApi.createFolder).toHaveBeenCalledWith('New Folder', '1');
-            expect(store.currentChildren).toContainEqual(newNode);
+            expect(store.currentChildren).toContainEqual(newFolder);
         });
 
         it('passes selectedFolderId as parentId', async () => {
-            vi.mocked(folderApi.createFolder).mockResolvedValue(newNode);
+            vi.mocked(folderApi.createFolder).mockResolvedValue(newFolder);
             vi.mocked(folderApi.getTree).mockResolvedValue(mockTree);
             const store = useExplorerStore();
             store.selectedFolderId = 'specific-parent';
@@ -201,7 +201,7 @@ describe('useExplorerStore', () => {
         });
 
         it('refreshes the tree after creating a folder', async () => {
-            vi.mocked(folderApi.createFolder).mockResolvedValue(newNode);
+            vi.mocked(folderApi.createFolder).mockResolvedValue(newFolder);
             vi.mocked(folderApi.getTree).mockResolvedValue(mockTree);
             const store = useExplorerStore();
 

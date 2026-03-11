@@ -62,19 +62,19 @@ export class DrizzleFolderRepository implements IFolderRepository {
             .returning();
 
         if (!updated) {
-            throw new Error(`Node with id ${id} not found`);
+            throw new Error(`Folder with id ${id} not found`);
         }
         return this.mapToEntity(updated);
     }
 
     async deleteFolder(id: string): Promise<void> {
         // Recursive deletion without CASCADE: Find all descendant IDs
-        const allNodes = await this.findAll();
+        const allFolders = await this.findAll();
         const idsToDelete = new Set<string>();
 
-        const collectRecursive = (nodeId: string) => {
-            idsToDelete.add(nodeId);
-            const children = allNodes.filter(n => n.parentId === nodeId);
+        const collectRecursive = (folderId: string) => {
+            idsToDelete.add(folderId);
+            const children = allFolders.filter(n => n.parentId === folderId);
             for (const child of children) {
                 collectRecursive(child.id);
             }

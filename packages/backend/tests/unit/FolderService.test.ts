@@ -3,7 +3,7 @@ import { FolderService } from "../../src/application/services/FolderService";
 import { IFolderRepository } from "../../src/domain/ports/IFolderRepository";
 import { Folder, CreateFolderInput } from "../../src/domain/entities/Folder";
 
-const mockNodes: Folder[] = [
+const mockFolders: Folder[] = [
     { id: "1", parentId: null, name: "Root", type: "folder", mimeType: null, sizeBytes: null, createdAt: new Date(), updatedAt: new Date() },
     { id: "2", parentId: "1", name: "Child", type: "folder", mimeType: null, sizeBytes: null, createdAt: new Date(), updatedAt: new Date() },
     { id: "3", parentId: "2", name: "File.txt", type: "file", mimeType: "text/plain", sizeBytes: 100, createdAt: new Date(), updatedAt: new Date() },
@@ -34,7 +34,7 @@ function makeMockRepo(overrides: Partial<IFolderRepository> = {}): IFolderReposi
 describe("FolderService", () => {
     describe("getFullTree", () => {
         it("builds a recursive tree from flat folders", async () => {
-            const repo = makeMockRepo({ findAll: async () => mockNodes });
+            const repo = makeMockRepo({ findAll: async () => mockFolders });
             const service = new FolderService(repo);
             const tree = await service.getFullTree();
 
